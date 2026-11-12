@@ -1,66 +1,1870 @@
-<div class="min-h-screen bg-[#0A0A0C] text-white flex flex-col justify-between p-6 font-mono relative overflow-hidden selection:bg-cyan-500 selection:text-black">
-  
-  <!-- Top Bar / Metadata -->
-  <div class="flex justify-between items-center text-xs tracking-widest text-zinc-500 border-b border-zinc-900 pb-4">
-    <div>LOC: 816 // KANSAS CITY</div>
-    <div class="flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-magenta animate-ping"></span>
-      <span class="text-magenta-500 font-bold uppercase tracking-wider text-pink-500">Signal Interrupted</span>
-    </div>
-  </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05060d" />
+  <meta name="color-scheme" content="dark" />
+  <title>Twack City 816 | Closed for Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Unbounded:wght@800&display=swap" rel="stylesheet" />
 
-  <!-- Main Content -->
-  <div class="max-w-2xl mx-auto text-center my-auto space-y-8 relative z-10">
-    
-    <!-- Glitch Heading -->
-    <h1 class="text-5xl md:text-7xl font-black tracking-tighter uppercase relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-500 to-magenta-500 animate-pulse">
-      TWACK CITY
-    </h1>
-    
-    <div class="space-y-4">
-      <div class="inline-block bg-zinc-900 border border-zinc-800 text-cyan-400 px-4 py-1.5 text-sm uppercase tracking-widest rounded shadow-[0_0_15px_rgba(34,211,238,0.1)]">
-        [ SYSTEM TEMPORARILY OFFLINE ]
-      </div>
-      <p class="text-zinc-400 text-sm md:text-base max-w-md mx-auto leading-relaxed">
-        The transmitters are cooling down and the grid is resetting. We'll be back broadcasting high-energy chaos shortly.
-      </p>
-    </div>
+  <style>
+    :root {
+      --night: #05060d;
+      --ink: #f4efe6;
+      --soft: rgb(244 239 230 / 0.76);
+      --faint: rgb(244 239 230 / 0.54);
+      --line: rgb(244 239 230 / 0.16);
+      --lamp: #ffd08f;
+      --beacon: #ff4a3d;
+      --display: "Unbounded", "Arial Black", "Helvetica Neue", sans-serif;
+      --sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+      --gutter: clamp(18px, 3.4vw, 48px);
 
-    <!-- Retro Static Box / Visualizer Placeholder -->
-    <div class="w-full h-32 bg-zinc-950 border border-zinc-800 rounded flex flex-col items-center justify-center relative overflow-hidden group">
-      <!-- Simulated Scanlines -->
-      <div class="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[size:100%_4px,3px_100%] pointer-events-none"></div>
-      
-      <span class="text-xs uppercase tracking-widest text-zinc-600 mb-2 group-hover:text-pink-500 transition-colors">Tuning Frequencies...</span>
-      <div class="flex items-end gap-1 h-8">
-        <div class="w-1 bg-cyan-500 h-4 animate-[pulse_1s_infinite_100ms]"></div>
-        <div class="w-1 bg-cyan-500 h-7 animate-[pulse_1s_infinite_300ms]"></div>
-        <div class="w-1 bg-pink-500 h-3 animate-[pulse_1s_infinite_200ms]"></div>
-        <div class="w-1 bg-cyan-500 h-8 animate-[pulse_1s_infinite_500ms]"></div>
-        <div class="w-1 bg-pink-500 h-5 animate-[pulse_1s_infinite_400ms]"></div>
-      </div>
-    </div>
+      color-scheme: dark;
+      color: var(--ink);
+      background: var(--night);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
 
-    <!-- CTA / Telegram Bootleg Link -->
-    <div>
-      <a href="#" class="inline-flex items-center gap-3 bg-transparent border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-black font-bold uppercase tracking-wider px-8 py-4 transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(236,72,153,0.15)] hover:shadow-[0_0_30px_rgba(236,72,153,0.4)] text-sm">
-        Join The Telegram For Drops
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--night);
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--lamp);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    ::selection {
+      color: var(--night);
+      background: var(--lamp);
+    }
+
+    /* ---------- Stage ---------- */
+    .page {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(70% 46% at 50% 86%, rgb(122 76 214 / 0.3), transparent 72%),
+        linear-gradient(180deg, #04050b 0%, #070919 34%, #0e0f2c 62%, #191541 100%);
+    }
+
+    /* Vignette */
+    .page::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: radial-gradient(
+        125% 95% at 50% 42%,
+        transparent 56%,
+        rgb(2 3 8 / 0.62) 100%
+      );
+      content: "";
+      pointer-events: none;
+    }
+
+    /* Film grain */
+    .page::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      content: "";
+      opacity: 0.065;
+      pointer-events: none;
+    }
+
+    .skyline {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+      animation: dusk 1.4s ease-out both;
+    }
+
+    /* ---------- Header ---------- */
+    .top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: clamp(14px, 2.2vw, 26px) var(--gutter) 0;
+      pointer-events: none;
+      animation: settle 0.8s ease-out 0.1s both;
+    }
+
+    .top > * {
+      pointer-events: auto;
+    }
+
+    .mark {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 11px;
+      color: inherit;
+      font: 500 12px/1 var(--mono);
+      letter-spacing: 0.2em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mark svg {
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 10px 15px 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgb(9 11 26 / 0.58);
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .chip--clock {
+      color: var(--soft);
+    }
+
+    @media (max-width: 680px) {
+      .chip--clock {
+        display: none;
+      }
+    }
+
+    .chip__dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--beacon);
+      box-shadow: 0 0 10px rgb(255 74 61 / 0.85);
+    }
+
+    .chip__dot::after {
+      position: absolute;
+      inset: -5px;
+      border: 1px solid var(--beacon);
+      border-radius: 50%;
+      content: "";
+      opacity: 0;
+      animation: ping 2.6s ease-out infinite;
+    }
+
+    /* ---------- Title, skyline slot, message ---------- */
+    .main {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-rows: auto minmax(210px, 1fr) auto;
+      min-height: 0;
+      pointer-events: none;
+    }
+
+    .title {
+      padding: clamp(8px, 2.2vh, 28px) var(--gutter) 0;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 clamp(10px, 1.8vh, 18px);
+      color: var(--soft);
+      font: 500 clamp(11px, 0.95vw, 13px) / 1 var(--mono);
+      letter-spacing: 0.38em;
+      text-indent: 0.38em;
+      text-transform: uppercase;
+      animation: settle 0.85s ease-out 0.2s both;
+    }
+
+    .name {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(34px, min(6.8vw, 10.8vh), 156px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .name__part {
+      display: inline-block;
+      pointer-events: auto;
+      animation: arrive 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+    }
+
+    .name__part + .name__part {
+      animation-delay: 0.36s;
+    }
+
+    .name em {
+      color: var(--lamp);
+      font-style: normal;
+      text-shadow: 0 0 0.32em rgb(255 168 84 / 0.55);
+    }
+
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .name__part {
+        background: linear-gradient(180deg, #fffdf8 30%, #f1d9bb 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .name em {
+        -webkit-text-fill-color: var(--lamp);
+      }
+    }
+
+    .message {
+      padding: clamp(38px, 6.5vh, 72px) var(--gutter) clamp(8px, 1.8vh, 18px);
+      text-align: center;
+      animation: settle 0.9s ease-out 0.9s both;
+    }
+
+    .message__lead {
+      margin: 0;
+      font: 500 clamp(18px, 1.85vw, 32px) / 1.28 var(--sans);
+      letter-spacing: -0.018em;
+      text-shadow:
+        0 1px 20px rgb(5 6 13 / 0.95),
+        0 0 2px rgb(5 6 13 / 0.6);
+    }
+
+    .message__lead span {
+      display: inline-block;
+      pointer-events: auto;
+    }
+
+    .message__note {
+      display: flex;
+      min-height: 30px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 14px;
+      margin: clamp(8px, 1.4vh, 12px) 0 0;
+      color: var(--soft);
+      font: 400 12px/1.5 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .message__note strong {
+      color: var(--lamp);
+      font-weight: 500;
+    }
+
+    .message__hint {
+      color: var(--faint);
+    }
+
+    .message__hint .on-mouse {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .message__hint .on-touch {
+        display: none;
+      }
+      .message__hint .on-mouse {
+        display: inline;
+      }
+    }
+
+    .link {
+      min-height: 28px;
+      padding: 2px 4px;
+      border: 0;
+      color: var(--ink);
+      background: none;
+      font: inherit;
+      letter-spacing: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgb(244 239 230 / 0.5);
+      text-transform: inherit;
+      text-underline-offset: 5px;
+      pointer-events: auto;
+    }
+
+    .link:hover {
+      text-decoration-color: var(--lamp);
+      color: var(--lamp);
+    }
+
+    /* ---------- Improved Micro Action Bar (Notify + Spell Word) ---------- */
+    .action-dock {
+      pointer-events: auto;
+      margin: 14px auto 0;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+    .pill-form {
+      display: inline-flex;
+      align-items: center;
+      background: rgb(9 11 26 / 0.72);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 4px 4px 14px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 180ms ease;
+    }
+
+    .pill-form:focus-within {
+      border-color: rgb(255 208 143 / 0.65);
+    }
+
+    .pill-form input {
+      background: transparent;
+      border: 0;
+      color: var(--ink);
+      font: 400 12px/1 var(--mono);
+      letter-spacing: 0.06em;
+      width: 175px;
+      outline: none;
+    }
+
+    .pill-form input::placeholder {
+      color: var(--faint);
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+
+    .pill-form--word input {
+      width: 110px;
+      text-transform: uppercase;
+    }
+
+    .pill-btn {
+      background: var(--lamp);
+      color: var(--night);
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: transform 120ms ease, background 150ms ease;
+    }
+
+    .pill-btn:hover {
+      background: #fff2dc;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn--ghost {
+      background: rgb(244 239 230 / 0.12);
+      color: var(--ink);
+    }
+
+    .pill-btn--ghost:hover {
+      background: rgb(244 239 230 / 0.22);
+    }
+
+    /* ---------- Footer ---------- */
+    .foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 4px var(--gutter) clamp(10px, 1.6vw, 18px);
+      color: var(--faint);
+      font: 400 11px/1 var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      pointer-events: none;
+      animation: settle 1s ease-out 1.1s both;
+    }
+
+    .foot p {
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .foot-controls {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      pointer-events: auto;
+    }
+
+    .toggle {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      gap: 8px;
+      padding: 0 2px;
+      border: 0;
+      color: var(--soft);
+      background: none;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      white-space: nowrap;
+      transition: color 180ms ease;
+    }
+
+    .toggle:not(:disabled):hover {
+      color: var(--lamp);
+    }
+
+    .toggle__icon {
+      width: 8px;
+      height: 10px;
+      border-right: 2.5px solid currentColor;
+      border-left: 2.5px solid currentColor;
+    }
+
+    .toggle__icon--play {
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-right: 0;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid currentColor;
+    }
+
+    /* ---------- Toast Banner ---------- */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 30;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgb(9 11 26 / 0.88);
+      border: 1px solid rgb(255 208 143 / 0.45);
+      color: var(--lamp);
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease, transform 240ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ---------- Motion ---------- */
+    @keyframes dusk {
+      from { opacity: 0; }
+    }
+
+    @keyframes settle {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+
+    @keyframes arrive {
+      from {
+        filter: blur(14px);
+        opacity: 0;
+        transform: translateY(0.28em);
+      }
+    }
+
+    @keyframes ping {
+      0% {
+        opacity: 0.7;
+        transform: scale(0.5);
+      }
+      70%, 100% {
+        opacity: 0;
+        transform: scale(1.5);
+      }
+    }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 639px) {
+      .name {
+        display: grid;
+        justify-items: center;
+        row-gap: 0.03em;
+      }
+      .name__part:first-child {
+        font-size: 16.5vw;
+      }
+      .name__part + .name__part {
+        font-size: 15vw;
+      }
+      .eyebrow {
+        letter-spacing: 0.32em;
+        text-indent: 0.32em;
+      }
+      .message {
+        padding-top: 34px;
+      }
+      .pill-form input {
+        width: 145px;
+      }
+      .pill-form--word {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="top">
+    <canvas
+      id="skylineCanvas"
+      class="skyline"
+      role="img"
+      aria-label="A city skyline at night. Lit windows across six towers spell the word CLOSED, then SEE YOU LATER."
+    ></canvas>
+
+    <!-- Toast feedback -->
+    <div id="toast" class="toast">Signal Received</div>
+
+    <!-- Header -->
+    <header class="top">
+      <a class="mark" href="#top" aria-label="Twack City 816">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="1.5" width="5" height="6" rx="1" fill="rgb(244 239 230 / 0.26)" />
+          <rect x="9.5" y="1.5" width="5" height="6" rx="1" fill="rgb(244 239 230 / 0.26)" />
+          <rect x="17" y="1.5" width="5" height="6" rx="1" fill="rgb(244 239 230 / 0.26)" />
+          <rect x="2" y="9" width="5" height="6" rx="1" fill="rgb(244 239 230 / 0.26)" />
+          <rect x="9.5" y="9" width="5" height="6" rx="1" fill="#ffd08f" />
+          <rect x="17" y="9" width="5" height="6" rx="1" fill="rgb(244 239 230 / 0.26)" />
+          <rect x="2" y="16.5" width="5" height="6" rx="1" fill="rgb(244 239 230 / 0.26)" />
+          <rect x="9.5" y="16.5" width="5" height="6" rx="1" fill="rgb(244 239 230 / 0.26)" />
+          <rect x="17" y="16.5" width="5" height="6" rx="1" fill="rgb(244 239 230 / 0.26)" />
         </svg>
+        <span aria-hidden="true">TC / 816</span>
       </a>
-    </div>
 
+      <div class="top-right">
+        <div class="chip chip--clock" id="kcClock">816 // --:-- PM</div>
+        <p class="chip">
+          <span class="chip__dot" aria-hidden="true"></span>
+          Closed for now
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="main">
+      <div class="title">
+        <p class="eyebrow">Lights out in</p>
+        <h1 class="name">
+          <span class="name__part">Twack</span>
+          <span class="name__part">City <em>816</em></span>
+        </h1>
+      </div>
+
+      <!-- Empty layout box defining tower height & waterline -->
+      <div class="slot" id="skylineSlot" aria-hidden="true"></div>
+
+      <!-- Copy + Interactive Docks -->
+      <div class="message">
+        <p class="message__lead" id="messageLead">
+          <span>We&rsquo;re closed for now.</span>
+          <span>Please check back later.</span>
+        </p>
+
+        <p class="message__note" id="messageNote"></p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="foot">
+      <p>&copy; <span id="yearSpan">2026</span> Twack City 816</p>
+    </footer>
   </div>
 
-  <!-- Bottom Ticker -->
-  <div class="border-t border-zinc-900 pt-4 flex flex-col md:flex-row justify-between items-center gap-2 text-[10px] uppercase tracking-widest text-zinc-600">
-    <div>© 2026 Twack City Underground. All rights reserved.</div>
-    <div class="flex gap-4">
-      <span>Crew: Remy Minaj</span>
-      <span>//</span>
-      <span>Adam Omega</span>
-    </div>
-  </div>
+  <script>
+    // ==========================================
+    // 1. GLYPHS ENGINE (5x7 WINDOW TYPEFACE)
+    // ==========================================
+    const GLYPH_COLS = 5;
+    const GLYPH_ROWS = 7;
 
-</div>
+    const ART = {
+      A: [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+      B: ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."],
+      C: [".###.", "#...#", "#....", "#....", "#....", "#...#", ".###."],
+      D: ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
+      E: ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+      F: ["#####", "#....", "#....", "####.", "#....", "#....", "#...."],
+      G: [".###.", "#...#", "#....", "#.###", "#...#", "#...#", ".###."],
+      H: ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+      I: [".###.", "..#..", "..#..", "..#..", "..#..", "..#..", ".###."],
+      J: ["..###", "...#.", "...#.", "...#.", "#..#.", "#..#.", ".##.."],
+      K: ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"],
+      L: ["#....", "#....", "#....", "#....", "#....", "#....", "#####"],
+      M: ["#...#", "##.##", "#.#.#", "#...#", "#...#", "#...#", "#...#"],
+      N: ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"],
+      O: [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+      P: ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."],
+      Q: [".###.", "#...#", "#...#", "#...#", "#.#.#", "#..#.", ".##.#"],
+      R: ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
+      S: [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+      T: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+      U: ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+      V: ["#...#", "#...#", "#...#", "#...#", ".#.#.", ".#.#.", "..#.."],
+      W: ["#...#", "#...#", "#...#", "#...#", "#.#.#", "##.##", "#...#"],
+      X: ["#...#", ".#.#.", "..#..", "..#..", "..#..", ".#.#.", "#...#"],
+      Y: ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."],
+      Z: ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"],
+      "0": [".###.", "#..##", "#.#.#", "##..#", "#...#", "#...#", ".###."],
+      "1": ["..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###."],
+      "2": [".###.", "#...#", "....#", "..##.", ".#...", "#....", "#####"],
+      "3": ["####.", "....#", "....#", ".###.", "....#", "....#", "####."],
+      "4": ["#...#", "#...#", "#...#", "#####", "....#", "....#", "....#"],
+      "5": ["#####", "#....", "#....", "####.", "....#", "....#", "####."],
+      "6": [".###.", "#....", "#....", "####.", "#...#", "#...#", ".###."],
+      "7": ["#####", "....#", "...#.", "..#..", ".#...", ".#...", ".#..."],
+      "8": [".###.", "#...#", "#...#", ".###.", "#...#", "#...#", ".###."],
+      "9": [".###.", "#...#", "#...#", ".####", "....#", "....#", ".###."],
+      "!": ["..#..", "..#..", "..#..", "..#..", "..#..", ".....", "..#.."],
+      ".": [".....", ".....", ".....", ".....", ".....", ".##..", ".##.."],
+      " ": [".....", ".....", ".....", ".....", ".....", ".....", "....."]
+    };
+
+    const blankGlyph = new Array(GLYPH_COLS * GLYPH_ROWS).fill(false);
+    const glyphCache = new Map();
+
+    function glyph(char) {
+      const upper = (char || " ").toUpperCase();
+      if (glyphCache.has(upper)) return glyphCache.get(upper);
+      const rows = ART[upper];
+      if (!rows) return blankGlyph;
+      const bits = rows.flatMap((row) => Array.from(row, (mark) => mark === "#"));
+      glyphCache.set(upper, bits);
+      return bits;
+    }
+
+    // ==========================================
+    // 2. WEB AUDIO TACTILE SOUND ENGINE (OPTIONAL)
+    // ==========================================
+    let audioCtx = null;
+    let soundEnabled = false;
+    let humGain = null;
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const label = document.getElementById("soundLabel");
+      const icon = document.getElementById("soundIcon");
+
+      if (soundEnabled) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          // Soft warm night-city ambient drone
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          humGain = audioCtx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.value = 55; // Low A1 city hum
+          filter.type = "lowpass";
+          filter.frequency.value = 140;
+          humGain.gain.value = 0.04;
+
+          osc.connect(filter);
+          filter.connect(humGain);
+          humGain.connect(audioCtx.destination);
+          osc.start();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (humGain) humGain.gain.setTargetAtTime(0.04, audioCtx.currentTime, 0.2);
+
+        label.textContent = "Sound on";
+        icon.textContent = "🔊";
+        playClickSound(true);
+        showToast("City ambience & tactile clicks on");
+      } else {
+        if (humGain && audioCtx) {
+          humGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
+        }
+        label.textContent = "Sound off";
+        icon.textContent = "🔇";
+      }
+    }
+
+    function playClickSound(turningOn) {
+      if (!soundEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(turningOn ? 620 : 390, now);
+      osc.frequency.exponentialRampToValueAtTime(turningOn ? 880 : 240, now + 0.045);
+
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    // ==========================================
+    // 3. LIVE KCMO (816) CLOCK & TOASTS
+    // ==========================================
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+
+    function updateKcClock() {
+      const now = new Date();
+      try {
+        const str = now.toLocaleTimeString("en-US", {
+          timeZone: "America/Chicago",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        });
+        document.getElementById("kcClock").textContent = `816 // ${str}`;
+      } catch {
+        document.getElementById("kcClock").textContent = `816 // ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+      }
+    }
+    setInterval(updateKcClock, 1000);
+    updateKcClock();
+
+    let toastTimeout = null;
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("is-visible");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove("is-visible");
+      }, 2600);
+    }
+
+    // ==========================================
+    // 4. SKYLINE CANVAS ENGINE
+    // ==========================================
+    const TOWER_COUNT = 6;
+    const SKYLINE = [0.8, 1, 0.68, 0.9, 0.74, 0.86];
+    const SEQUENCE = [
+      { word: "CLOSED", hold: 5200, stagger: 520, sweep: 190 },
+      { word: "SEEYOU", hold: 2200, stagger: 580, sweep: 0 },
+      { word: "LATER.", hold: 2800, stagger: 580, sweep: 0 }
+    ];
+
+    const INTRO_DELAY = 700;
+    const METEOR_MS = 640;
+    const FRAME_MS = 28;
+    const EXTRA_ROWS = 5.1;
+    const MAX_PIXELS = 7_500_000;
+    const TAU = Math.PI * 2;
+
+    const BAND = 0;
+    const TOWER = 1;
+    const BACK = 2;
+
+    const WARM = 0;
+    const BLIND = 1;
+    const PALE = 2;
+    const TV = 3;
+    const AMBER = 4;
+
+    const LOOKS = [
+      { top: "#fff4dc", bottom: "#ffcd86", blind: false },
+      { top: "#fff4dc", bottom: "#ffcd86", blind: true },
+      { top: "#fffaf0", bottom: "#ffe2ad", blind: false },
+      { top: "#cfe2ff", bottom: "#7fa8ff", blind: false },
+      { top: "#ffc98a", bottom: "#f29a4e", blind: false }
+    ];
+    const LETTER_LOOKS = [WARM, WARM, WARM, BLIND, PALE];
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function seeded(seed) {
+      let state = seed;
+      return () => {
+        state = (state + 0x6d2b79f5) | 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function glowSprite(r, g, b) {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 64;
+      const c = sprite.getContext("2d");
+      if (c) {
+        const fill = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+        fill.addColorStop(0, `rgba(${r},${g},${b},0.95)`);
+        fill.addColorStop(0.3, `rgba(${r},${g},${b},0.34)`);
+        fill.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        c.fillStyle = fill;
+        c.fillRect(0, 0, 64, 64);
+      }
+      return sprite;
+    }
+
+    function fillPane(c, x, y, w, h) {
+      if (w >= 8 && typeof c.roundRect === "function") {
+        c.beginPath();
+        c.roundRect(x, y, w, h, Math.max(1, Math.round(w * 0.12)));
+        c.fill();
+      } else {
+        c.fillRect(x, y, w, h);
+      }
+    }
+
+    function litSprite(w, h, look, hair) {
+      const sprite = document.createElement("canvas");
+      sprite.width = w;
+      sprite.height = h;
+      const c = sprite.getContext("2d");
+      if (!c) return sprite;
+
+      const fill = c.createLinearGradient(0, 0, 0, h);
+      fill.addColorStop(0, look.top);
+      fill.addColorStop(1, look.bottom);
+      c.fillStyle = fill;
+      fillPane(c, 0, 0, w, h);
+
+      c.globalCompositeOperation = "source-atop";
+      if (look.blind && h >= 8) {
+        c.fillStyle = "rgba(150, 84, 30, 0.42)";
+        c.fillRect(0, 0, w, Math.round(h * 0.38));
+      }
+      if (w >= 12) {
+        c.fillStyle = "rgba(128, 74, 28, 0.28)";
+        c.fillRect(Math.round((w - hair) / 2), 0, hair, h);
+      }
+      return sprite;
+    }
+
+    function createSkyline({ canvas, slot, fadeBy, onLightsChange }) {
+      const layer = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const paint = layer.getContext("2d");
+
+      const glowWarm = glowSprite(255, 176, 96);
+      const glowCool = glowSprite(120, 164, 255);
+      const glowRed = glowSprite(255, 72, 58);
+
+      let panes = [];
+      let stars = [];
+      let glints = [];
+      let beacons = [];
+      let ripples = [];
+      let sprites = [[], []];
+
+      let dpr = 1;
+      let unit = 0;
+      let hair = 1;
+      let waterline = 0;
+      let mirror = 0.3;
+      let fade = 1;
+      let dash = 1;
+      let time = 0;
+      let last = 0;
+      let frame = 0;
+      let rebuild = 0;
+      let paused = false;
+      let word = "";
+      let stepIndex = -1;
+      let nextWordAt = INTRO_DELAY;
+      let nextDriftAt = 2400;
+      let hover = null;
+      let brush = null;
+      let userLights = 0;
+
+      const plane = { x: 0, y: 0, vx: 0, live: false, next: 6500 };
+      const meteor = { x: 0, y: 0, vx: 0, vy: 0, born: -METEOR_MS, next: 4500 };
+
+      const intent = (pane) => (pane.queued >= 0 ? pane.queued : pane.target);
+
+      function report() {
+        let count = 0;
+        for (const pane of panes) if (pane.user && intent(pane)) count++;
+        if (count !== userLights) {
+          userLights = count;
+          onLightsChange(count);
+        }
+      }
+
+      function requestRender() {
+        if (!frame) frame = requestAnimationFrame(tick);
+      }
+
+      function show(text, stagger, sweep, instant = paused) {
+        word = text.padEnd(6, " ").slice(0, 6);
+        for (const pane of panes) {
+          if (pane.kind !== BAND) continue;
+          const on = glyph(word[pane.tower] ?? " ")[pane.cell] ? 1 : 0;
+          pane.user = false;
+          if (instant) {
+            pane.target = on;
+            pane.level = on;
+            pane.queued = -1;
+          } else if (on !== intent(pane)) {
+            pane.queued = on;
+            pane.switchAt = time + pane.tower * sweep + Math.random() * stagger;
+            pane.stutter = on === 1 && Math.random() < 0.3;
+          }
+        }
+        report();
+        requestRender();
+      }
+
+      function advance() {
+        stepIndex = (stepIndex + 1) % SEQUENCE.length;
+        const { word: text, hold, stagger, sweep } = SEQUENCE[stepIndex];
+        show(text, stagger, sweep);
+        nextWordAt = time + sweep * (TOWER_COUNT - 1) + stagger + hold;
+      }
+
+      function drift() {
+        nextDriftAt = time + 450 + Math.random() * 1100;
+        const pane = panes[Math.floor(Math.random() * panes.length)];
+        if (!pane || !pane.ambient || pane.user || pane.queued >= 0) return;
+
+        if (pane.target) {
+          pane.queued = 0;
+          pane.switchAt = time;
+          return;
+        }
+
+        let pool = 0;
+        let lit = 0;
+        for (const other of panes) {
+          if (!other.ambient) continue;
+          pool++;
+          if (other.target) lit++;
+        }
+        if (lit > pool * 0.085) return;
+
+        pane.look = Math.random() < 0.4 ? TV : AMBER;
+        pane.gain = 0.34 + Math.random() * 0.24;
+        pane.queued = 1;
+        pane.switchAt = time;
+        pane.stutter = Math.random() < 0.25;
+      }
+
+      function flip(pane, to, withSound = true) {
+        pane.user = to === 1 || pane.kind === BAND;
+        pane.queued = -1;
+        pane.target = to;
+        if (to) {
+          pane.look = WARM;
+          pane.gain = 1;
+          pane.stutterUntil = paused ? 0 : time + 140;
+        }
+        if (paused) pane.level = to;
+        if (withSound) playClickSound(to === 1);
+        report();
+        requestRender();
+      }
+
+      function spawnMeteor(startX, startY) {
+        const direction = Math.random() < 0.5 ? 1 : -1;
+        const speed = (0.58 + Math.random() * 0.28) * dpr;
+        meteor.born = time;
+        meteor.next = time + 10000 + Math.random() * 8000;
+        meteor.x = startX ?? canvas.width * (0.15 + Math.random() * 0.7);
+        meteor.y = startY ?? waterline * (0.06 + Math.random() * 0.22);
+        meteor.vx = direction * speed;
+        meteor.vy = speed * 0.42;
+        requestRender();
+      }
+
+      function spawnRipple(x, y) {
+        ripples.push({
+          x,
+          y,
+          born: time,
+          duration: 1800
+        });
+        playClickSound(true);
+        requestRender();
+      }
+
+      function build() {
+        const box = canvas.getBoundingClientRect();
+        if (box.width < 2 || box.height < 2) return;
+        const slotBox = slot.getBoundingClientRect();
+        const fadeBox = fadeBy.getBoundingClientRect();
+
+        const cssW = box.width;
+        const cssH = box.height;
+        dpr = Math.min(
+          window.devicePixelRatio || 1,
+          2,
+          Math.max(1, Math.sqrt(MAX_PIXELS / (cssW * cssH)))
+        );
+
+        const W = Math.round(cssW * dpr);
+        const H = Math.round(cssH * dpr);
+        canvas.width = W;
+        canvas.height = H;
+        layer.width = W;
+        layer.height = H;
+        hair = Math.max(1, Math.round(dpr));
+
+        const rnd = seeded(816);
+        const narrow = cssW < 640;
+        const sideShare = narrow ? 0.5 : 0.9;
+        const gapShare = narrow ? 0.7 : 1;
+        const margin = narrow ? 10 : Math.max(32, cssW * 0.05);
+        const units =
+          TOWER_COUNT * (GLYPH_COLS + sideShare * 2) + (TOWER_COUNT - 1) * gapShare;
+
+        waterline = Math.round((slotBox.bottom - box.top) * dpr);
+        const room = Math.max(1, waterline - (slotBox.top - box.top) * dpr);
+        const wantRows = cssH < 760 ? 13 : 14;
+        unit = Math.floor(
+          Math.min(
+            (Math.min(cssW - margin * 2, 1700) * dpr) / units,
+            room / (wantRows + EXTRA_ROWS),
+            38 * dpr
+          )
+        );
+        unit = Math.max(unit, Math.ceil(3 * dpr));
+
+        const minFloors = GLYPH_ROWS + 3;
+        const tallest = clamp(Math.floor(room / unit - EXTRA_ROWS), minFloors, 40);
+        const floors = SKYLINE.map((share) =>
+          Math.max(minFloors, Math.round(share * tallest))
+        );
+        const bandBase = Math.min(...floors) - GLYPH_ROWS - 1;
+
+        const side = Math.round(unit * sideShare);
+        const gap = Math.max(2, Math.round(unit * gapShare));
+        const tw = GLYPH_COLS * unit + side * 2;
+        const span = TOWER_COUNT * tw + (TOWER_COUNT - 1) * gap;
+        const left = Math.round((W - span) / 2);
+
+        const pw = Math.max(2, Math.round(unit * 0.62));
+        const ph = Math.max(2, Math.round(unit * 0.74));
+        const quay = Math.max(2, Math.round(unit * 0.16));
+        const base = waterline - quay;
+        const lobby = Math.round(unit * 1.25);
+        const parapet = Math.round(unit * 0.55);
+        const tallestPx = lobby + parapet + tallest * unit;
+
+        const xs = floors.map((_, i) => left + i * (tw + gap));
+        const tops = floors.map((count) => base - lobby - count * unit - parapet);
+
+        const bu = Math.max(Math.ceil(2.5 * dpr), Math.round(unit * 0.78));
+        const bpw = Math.max(2, Math.round(bu * 0.58));
+        const bph = Math.max(2, Math.round(bu * 0.7));
+
+        sprites = [
+          LOOKS.map((look) => litSprite(pw, ph, look, hair)),
+          LOOKS.map((look) => litSprite(bpw, bph, look, hair))
+        ];
+
+        const zone = Math.max(
+          30 * dpr,
+          (fadeBox.top - slotBox.bottom) * dpr * 0.94
+        );
+        const bandTop = quay + lobby + (bandBase + GLYPH_ROWS) * unit;
+        mirror = clamp(zone / bandTop, 0.1, 0.45);
+        fade = zone * 1.2;
+        dash = Math.max(1, Math.round(ph * mirror * 0.85));
+
+        const previous = panes;
+        panes = [];
+        stars = [];
+        glints = [];
+        beacons = [];
+
+        const add = (x, y, w, h, pad, kind, tower, cell, ambient) => {
+          const lit = ambient && rnd() < (kind === BACK ? 0.075 : 0.05) ? 1 : 0;
+          panes.push({
+            x, y, w, h, pad, kind, tower, cell, ambient,
+            level: lit,
+            target: lit,
+            queued: -1,
+            switchAt: 0,
+            stutter: false,
+            stutterUntil: 0,
+            look:
+              kind === BAND
+                ? LETTER_LOOKS[Math.floor(rnd() * LETTER_LOOKS.length)]
+                : rnd() < 0.4 ? TV : AMBER,
+            gain: kind === BAND ? 0.86 + rnd() * 0.14 : 0.32 + rnd() * 0.26,
+            user: false,
+            phase: rnd(),
+            v: 0
+          });
+        };
+
+        const hidden = (x, y, w, h) =>
+          xs.some(
+            (tx, i) =>
+              x + w > tx - hair &&
+              x < tx + tw + hair &&
+              y + h > tops[i] - unit * 3.2
+          );
+
+        paint.clearRect(0, 0, W, H);
+
+        // 0. Subtle crescent moon & atmospheric halo in upper right sky
+        const moonX = W * 0.82;
+        const moonY = Math.max(85 * dpr, waterline * 0.22);
+        const moonR = Math.max(12 * dpr, unit * 0.55);
+        const moonHalo = paint.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 5);
+        moonHalo.addColorStop(0, "rgba(255, 232, 194, 0.22)");
+        moonHalo.addColorStop(0.5, "rgba(180, 170, 255, 0.06)");
+        moonHalo.addColorStop(1, "rgba(180, 170, 255, 0)");
+        paint.fillStyle = moonHalo;
+        paint.beginPath();
+        paint.arc(moonX, moonY, moonR * 5, 0, TAU);
+        paint.fill();
+
+        paint.fillStyle = "#fff3dc";
+        paint.beginPath();
+        paint.arc(moonX, moonY, moonR, 0, TAU);
+        paint.fill();
+        paint.fillStyle = "#060816";
+        paint.beginPath();
+        paint.arc(moonX - moonR * 0.36, moonY - moonR * 0.18, moonR * 0.88, 0, TAU);
+        paint.fill();
+
+        // 1. Distant skyline
+        for (let x = -Math.round(rnd() * 80 * dpr); x < W;) {
+          const w = Math.round((narrow ? 20 + rnd() * 30 : 44 + rnd() * 72) * dpr);
+          const h = Math.round(tallestPx * (0.2 + rnd() * 0.36));
+          paint.fillStyle = "#161a3d";
+          paint.fillRect(x, base - h, w, h);
+
+          paint.fillStyle = "rgba(255, 214, 164, 0.42)";
+          for (let n = Math.floor(rnd() * 4); n > 0; n--) {
+            paint.fillRect(
+              x + Math.round(rnd() * (w - hair)),
+              base - Math.round(rnd() * h * 0.9) - hair,
+              hair,
+              hair
+            );
+          }
+          x += w - Math.round(rnd() * 6 * dpr);
+        }
+
+        // 2. City glow on the horizon
+        const hazeR = Math.max(W * 0.6, span * 0.75);
+        paint.save();
+        paint.translate(W / 2, base);
+        paint.scale(1, (tallestPx * 1.15) / hazeR);
+        const haze = paint.createRadialGradient(0, 0, 0, 0, 0, hazeR);
+        haze.addColorStop(0, "rgba(255, 138, 92, 0.26)");
+        haze.addColorStop(0.42, "rgba(176, 98, 255, 0.13)");
+        haze.addColorStop(1, "rgba(96, 84, 255, 0)");
+        paint.fillStyle = haze;
+        paint.fillRect(-hazeR, -hazeR, hazeR * 2, hazeR);
+        paint.restore();
+
+        // 3. Background buildings
+        const backPad = Math.ceil((bu - bpw) / 2);
+        for (let x = -Math.round(rnd() * bu * 3); x < W;) {
+          const cols = 3 + Math.floor(rnd() * 4);
+          const storeys = Math.max(
+            4,
+            Math.round(((0.34 + rnd() * 0.42) * tallestPx) / bu)
+          );
+          const w = cols * bu + bu;
+          const h = storeys * bu + bu;
+          const y = base - h;
+
+          paint.fillStyle = "#0f122c";
+          paint.fillRect(x, y, w, h);
+          paint.fillStyle = "rgba(170, 180, 255, 0.07)";
+          paint.fillRect(x, y, w, hair);
+
+          for (let r = 0; r < storeys; r++) {
+            for (let c = 0; c < cols; c++) {
+              const px = x + Math.round(bu / 2) + c * bu + Math.floor((bu - bpw) / 2);
+              const py = y + Math.round(bu / 2) + r * bu + Math.floor((bu - bph) / 2);
+              if (hidden(px, py, bpw, bph)) continue;
+              paint.fillStyle = `rgba(150, 164, 240, ${0.045 + rnd() * 0.03})`;
+              paint.fillRect(px, py, bpw, bph);
+              add(px, py, bpw, bph, backPad, BACK, -1, -1, true);
+            }
+          }
+          x += w + Math.round(rnd() * bu * 1.4);
+        }
+
+        // 4. Low fog
+        const fogTop = base - tallestPx * 0.75;
+        const fog = paint.createLinearGradient(0, fogTop, 0, base);
+        fog.addColorStop(0, "rgba(40, 32, 96, 0)");
+        fog.addColorStop(1, "rgba(44, 34, 104, 0.5)");
+        paint.fillStyle = fog;
+        paint.fillRect(0, fogTop, W, base - fogTop);
+
+        // 5. The six towers
+        const mast = Math.max(hair, Math.round(unit * 0.09));
+        const block = (x, y, w, h) => {
+          paint.fillStyle = "#111430";
+          paint.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+          paint.fillStyle = "rgba(255, 255, 255, 0.07)";
+          paint.fillRect(Math.round(x), Math.round(y), Math.round(w), hair);
+        };
+        const antenna = (x, from, height) => {
+          paint.fillStyle = "#171b3c";
+          paint.fillRect(
+            Math.round(x - mast / 2),
+            Math.round(from - height),
+            mast,
+            Math.round(height)
+          );
+          beacons.push({
+            x: Math.round(x),
+            y: Math.round(from - height),
+            phase: beacons.length * 1.9
+          });
+        };
+        const roof = (i, x, top) => {
+          const u = unit;
+          switch (i) {
+            case 0:
+              block(x + tw * 0.2, top - u * 0.85, tw * 0.6, u * 0.85);
+              antenna(x + tw * 0.5, top - u * 0.85, u * 1.7);
+              break;
+            case 1:
+              block(x + tw * 0.13, top - u * 0.7, tw * 0.74, u * 0.7);
+              block(x + tw * 0.31, top - u * 1.3, tw * 0.38, u * 0.6);
+              antenna(x + tw * 0.5, top - u * 1.3, u * 1.7);
+              break;
+            case 2: {
+              const tx = x + tw * 0.5;
+              const tankW = u * 1.7;
+              const tankH = u * 1.05;
+              const legs = u * 0.5;
+              paint.fillStyle = "#111430";
+              paint.fillRect(Math.round(tx + tankW * 0.14), Math.round(top - legs), mast, Math.round(legs));
+              paint.fillRect(Math.round(tx + tankW * 0.86 - mast), Math.round(top - legs), mast, Math.round(legs));
+              block(tx, top - legs - tankH, tankW, tankH);
+              paint.fillStyle = "#111430";
+              paint.beginPath();
+              paint.moveTo(tx - u * 0.08, top - legs - tankH);
+              paint.lineTo(tx + tankW / 2, top - legs - tankH - u * 0.45);
+              paint.lineTo(tx + tankW + u * 0.08, top - legs - tankH);
+              paint.closePath();
+              paint.fill();
+              break;
+            }
+            case 3:
+              block(x + tw * 0.08, top - u * 0.6, tw * 0.52, u * 0.6);
+              antenna(x + tw * 0.8, top, u * 1.9);
+              break;
+            case 4:
+              block(x + tw * 0.12, top - u * 0.5, u * 1.5, u * 0.5);
+              block(x + tw * 0.58, top - u * 0.8, u * 1.3, u * 0.8);
+              break;
+            default:
+              paint.fillStyle = "#111430";
+              paint.beginPath();
+              paint.moveTo(x, top + hair);
+              paint.lineTo(x, top - u * 0.3);
+              paint.lineTo(x + tw, top - u * 1.5);
+              paint.lineTo(x + tw, top + hair);
+              paint.closePath();
+              paint.fill();
+              paint.strokeStyle = "rgba(255, 255, 255, 0.08)";
+              paint.lineWidth = hair;
+              paint.beginPath();
+              paint.moveTo(x, top - u * 0.3);
+              paint.lineTo(x + tw, top - u * 1.5);
+              paint.stroke();
+          }
+        };
+
+        const towerPad = Math.ceil((unit - pw) / 2);
+        const doorW = Math.round(unit * 1.7);
+        const doorH = Math.round(unit * 0.56);
+
+        for (let i = 0; i < TOWER_COUNT; i++) {
+          const x = xs[i];
+          const top = tops[i];
+          const wall = paint.createLinearGradient(0, top, 0, base);
+          wall.addColorStop(0, "#111430");
+          wall.addColorStop(1, "#080a16");
+          paint.fillStyle = wall;
+          paint.fillRect(x, top, tw, base - top);
+
+          paint.fillStyle = "rgba(255, 255, 255, 0.08)";
+          paint.fillRect(x, top, tw, hair);
+          roof(i, x, top);
+
+          paint.fillStyle = "rgba(150, 170, 255, 0.2)";
+          paint.fillRect(x, top, hair, base - top);
+
+          const doorX = x + Math.round((tw - doorW) / 2);
+          paint.fillStyle = "rgba(255, 200, 134, 0.4)";
+          paint.fillRect(doorX, base - doorH, doorW, doorH);
+          paint.globalCompositeOperation = "lighter";
+          paint.globalAlpha = 0.2;
+          paint.drawImage(glowWarm, doorX - doorW * 0.5, base - doorH * 3, doorW * 2, doorH * 5);
+          paint.globalCompositeOperation = "source-over";
+          paint.globalAlpha = 1;
+
+          for (let r = 0; r < floors[i]; r++) {
+            const inBand = r >= bandBase && r < bandBase + GLYPH_ROWS;
+            const calm = r < bandBase - 1 || r > bandBase + GLYPH_ROWS;
+            for (let c = 0; c < GLYPH_COLS; c++) {
+              const px = x + side + c * unit + Math.floor((unit - pw) / 2);
+              const py = base - lobby - (r + 1) * unit + Math.floor((unit - ph) / 2);
+              paint.fillStyle = `rgba(140, 154, 238, ${0.085 + rnd() * 0.04})`;
+              fillPane(paint, px, py, pw, ph);
+              add(
+                px,
+                py,
+                pw,
+                ph,
+                towerPad,
+                inBand ? BAND : TOWER,
+                i,
+                inBand ? (bandBase + GLYPH_ROWS - 1 - r) * GLYPH_COLS + c : -1,
+                !inBand && calm
+              );
+            }
+          }
+        }
+
+        // 6. Street lamps
+        const lampH = Math.round(unit * 1.05);
+        const lampR = Math.max(hair, Math.round(unit * 0.11));
+        const stride = tw + gap;
+        const firstLamp = left - Math.round(gap / 2);
+        for (let x = firstLamp - Math.ceil(firstLamp / stride) * stride; x < W; x += stride) {
+          if (x < 0) continue;
+          paint.fillStyle = "#04050b";
+          paint.fillRect(x - Math.floor(hair / 2), base - lampH, hair, lampH);
+          paint.fillStyle = "#ffe3b8";
+          paint.beginPath();
+          paint.arc(x, base - lampH, lampR, 0, TAU);
+          paint.fill();
+
+          paint.globalCompositeOperation = "lighter";
+          paint.globalAlpha = 0.55;
+          const size = lampR * 11;
+          paint.drawImage(glowWarm, x - size / 2, base - lampH - size / 2, size, size);
+          paint.globalCompositeOperation = "source-over";
+          paint.globalAlpha = 1;
+          glints.push({ x, r: lampR });
+        }
+
+        // 7. Quay and water
+        paint.fillStyle = "#04050b";
+        paint.fillRect(0, base, W, quay);
+        paint.fillStyle = "rgba(255, 206, 160, 0.16)";
+        paint.fillRect(0, base, W, hair);
+
+        const water = paint.createLinearGradient(0, waterline, 0, H);
+        water.addColorStop(0, "#15133a");
+        water.addColorStop(0.3, "#0b0b22");
+        water.addColorStop(1, "#05060d");
+        paint.fillStyle = water;
+        paint.fillRect(0, waterline, W, H - waterline);
+
+        for (let i = 0; i < TOWER_COUNT; i++) {
+          const depth = Math.round((base - tops[i]) * mirror);
+          const shade = paint.createLinearGradient(0, waterline, 0, waterline + depth);
+          shade.addColorStop(0, "rgba(3, 4, 10, 0.62)");
+          shade.addColorStop(1, "rgba(3, 4, 10, 0)");
+          paint.fillStyle = shade;
+          paint.fillRect(xs[i], waterline, tw, depth);
+        }
+
+        const poolR = span * 0.62;
+        paint.save();
+        paint.translate(W / 2, waterline);
+        paint.scale(1, (fade * 1.5) / poolR);
+        const pool = paint.createRadialGradient(0, 0, 0, 0, 0, poolR);
+        pool.addColorStop(0, "rgba(255, 150, 96, 0.16)");
+        pool.addColorStop(0.5, "rgba(170, 100, 255, 0.07)");
+        pool.addColorStop(1, "rgba(96, 84, 255, 0)");
+        paint.fillStyle = pool;
+        paint.fillRect(-poolR, 0, poolR * 2, poolR);
+        paint.restore();
+
+        // 8. Stars
+        const starCount = Math.round(clamp((cssW * cssH) / 9000, 50, 170));
+        for (let n = 0; n < starCount; n++) {
+          stars.push({
+            x: Math.round(rnd() * W),
+            y: Math.round(rnd() * base * 0.92),
+            size: rnd() < 0.12 ? hair * 2 : hair,
+            alpha: 0.25 + rnd() * 0.65,
+            speed: 0.0006 + rnd() * 0.0016,
+            phase: rnd() * TAU
+          });
+        }
+
+        hover = null;
+        brush = null;
+        canvas.style.cursor = "";
+
+        const sameFacade =
+          previous.length === panes.length &&
+          previous.every((pane, i) => pane.kind === panes[i].kind && pane.cell === panes[i].cell);
+
+        if (sameFacade) {
+          panes.forEach((pane, i) => {
+            const before = previous[i];
+            pane.level = before.level;
+            pane.target = before.target;
+            pane.queued = before.queued;
+            pane.switchAt = before.switchAt;
+            pane.stutter = before.stutter;
+            pane.stutterUntil = before.stutterUntil;
+            pane.look = before.look;
+            pane.gain = before.gain;
+            pane.user = before.user;
+          });
+        } else if (word) {
+          show(word, 0, 0, true);
+        }
+        report();
+      }
+
+      function update(dt) {
+        time += dt;
+        if (!paused) {
+          if (time >= nextWordAt) advance();
+          if (time >= nextDriftAt) drift();
+
+          if (!plane.live && time > plane.next) {
+            const direction = Math.random() < 0.5 ? 1 : -1;
+            plane.live = true;
+            plane.vx = direction * (0.03 + Math.random() * 0.02) * dpr;
+            plane.x = direction > 0 ? -20 : canvas.width + 20;
+            plane.y = waterline * (0.08 + Math.random() * 0.2);
+          }
+          if (plane.live) {
+            plane.x += plane.vx * dt;
+            if (plane.x < -40 || plane.x > canvas.width + 40) {
+              plane.live = false;
+              plane.next = time + 16000 + Math.random() * 14000;
+            }
+          }
+          if (time > meteor.next) {
+            spawnMeteor();
+          }
+        }
+
+        ripples = ripples.filter((r) => time - r.born < r.duration);
+
+        for (const pane of panes) {
+          if (pane.queued >= 0 && time >= pane.switchAt) {
+            pane.target = pane.queued;
+            pane.queued = -1;
+            if (pane.target && pane.stutter) {
+              pane.stutterUntil = time + 140 + pane.phase * 260;
+            }
+          }
+          const ease = paused ? 1 : 1 - Math.exp(-dt * (pane.target > pane.level ? 0.02 : 0.009));
+          pane.level += (pane.target - pane.level) * ease;
+          if (!pane.target && pane.level < 0.004) pane.level = 0;
+
+          let v = pane.level * pane.gain;
+          if (v > 0 && !paused) {
+            if (time < pane.stutterUntil) {
+              const beat = Math.floor(time / 48) + pane.phase * 997;
+              if (Math.abs(Math.sin(beat * 12.9898) * 43758.5453) % 1 < 0.45) {
+                v *= 0.1;
+              }
+            }
+            if (pane.look === TV) {
+              v *= 0.74 + 0.26 * Math.sin(time * 0.011 + pane.phase * 90) * Math.sin(time * 0.0043 + pane.phase * 31);
+            }
+          }
+          pane.v = v;
+        }
+      }
+
+      function draw() {
+        const W = canvas.width;
+        const H = canvas.height;
+        const t = paused ? 0 : time;
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        ctx.clearRect(0, 0, W, H);
+
+        // Stars
+        ctx.fillStyle = "#f4ecdc";
+        for (const star of stars) {
+          ctx.globalAlpha = star.alpha * (paused ? 0.8 : 0.62 + 0.38 * Math.sin(time * star.speed + star.phase));
+          ctx.fillRect(star.x, star.y, star.size, star.size);
+        }
+
+        // Airplane
+        if (plane.live && !paused) {
+          ctx.globalAlpha = 0.8;
+          ctx.fillRect(plane.x, plane.y, hair, hair);
+          if (time % 1200 < 150) {
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = "#ff5a48";
+            ctx.fillRect(plane.x - Math.sign(plane.vx) * hair * 3, plane.y, hair * 2, hair * 2);
+          }
+        }
+
+        // Shooting star
+        const age = time - meteor.born;
+        if (!paused && age >= 0 && age < METEOR_MS) {
+          const trail = Math.min(age, 175);
+          const headX = meteor.x + meteor.vx * age;
+          const headY = meteor.y + meteor.vy * age;
+          const tailX = headX - meteor.vx * trail;
+          const tailY = headY - meteor.vy * trail;
+
+          const streak = ctx.createLinearGradient(tailX, tailY, headX, headY);
+          streak.addColorStop(0, "rgba(255, 246, 228, 0)");
+          streak.addColorStop(1, "rgba(255, 246, 228, 0.95)");
+
+          ctx.globalAlpha = Math.sin((age / METEOR_MS) * Math.PI);
+          ctx.strokeStyle = streak;
+          ctx.lineWidth = hair * 1.5;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(tailX, tailY);
+          ctx.lineTo(headX, headY);
+          ctx.stroke();
+        }
+
+        // Static skyline backdrop
+        ctx.globalAlpha = 1;
+        ctx.drawImage(layer, 0, 0);
+
+        // Lit windows
+        for (const pane of panes) {
+          if (pane.v < 0.012) continue;
+          ctx.globalAlpha = Math.min(1, pane.v);
+          ctx.drawImage(sprites[pane.kind === BACK ? 1 : 0][pane.look], pane.x, pane.y);
+        }
+
+        // Window glows & beacons
+        ctx.globalCompositeOperation = "lighter";
+        for (const pane of panes) {
+          if (pane.v < 0.14) continue;
+          const gw = pane.w * 4.2;
+          const gh = pane.h * 3.8;
+          ctx.globalAlpha = pane.v * 0.3;
+          ctx.drawImage(
+            pane.look === TV ? glowCool : glowWarm,
+            pane.x + pane.w / 2 - gw / 2,
+            pane.y + pane.h / 2 - gh / 2,
+            gw,
+            gh
+          );
+        }
+
+        ctx.fillStyle = "#ff5a48";
+        for (const beacon of beacons) {
+          const pulse = paused
+            ? 0.7
+            : 0.16 + 0.84 * Math.pow(Math.max(0, Math.sin(time * 0.0019 + beacon.phase)), 8);
+          const size = unit * (1.3 + pulse * 1.9);
+          ctx.globalAlpha = pulse;
+          ctx.drawImage(glowRed, beacon.x - size / 2, beacon.y - size / 2, size, size);
+          ctx.globalAlpha = Math.min(1, pulse + 0.25);
+          ctx.fillRect(beacon.x - hair, beacon.y - hair, hair * 2, hair * 2);
+        }
+
+        // Reflections in the water (with interactive ripple distortion!)
+        ctx.fillStyle = "#ffcf94";
+        for (const pane of panes) {
+          if (pane.kind === BACK || pane.v < 0.05) continue;
+          const depth = (waterline - (pane.y + pane.h)) * mirror;
+          const fall = 1 - depth / fade;
+          if (fall <= 0) continue;
+
+          const rx = pane.x;
+          const ry = waterline + depth;
+          let sway = Math.sin(t * 0.0016 + depth * 0.06) * unit * 0.16;
+
+          for (const rip of ripples) {
+            const p = (time - rip.born) / rip.duration;
+            const dist = Math.hypot(rx - rip.x, ry - rip.y);
+            const ringRadius = p * 220 * dpr;
+            const diff = Math.abs(dist - ringRadius);
+            if (diff < 36 * dpr) {
+              sway += Math.sin((diff / (36 * dpr)) * Math.PI) * (1 - p) * 14 * dpr * Math.sign(rx - rip.x);
+            }
+          }
+
+          ctx.globalAlpha =
+            pane.v *
+            0.34 *
+            fall *
+            (0.72 + 0.28 * Math.sin(t * 0.0029 + depth * 0.17 + pane.phase * 6));
+          ctx.fillRect(rx + sway, ry, pane.w, dash);
+        }
+
+        // Street lamp glints
+        const streaks = 7;
+        for (const glint of glints) {
+          for (let k = 0; k < streaks; k++) {
+            const depth = ((k + 0.4) / streaks) * fade * 0.8;
+            const w = glint.r * 2 * (1 + k * 0.3);
+            const sway = Math.sin(t * 0.0018 + k * 1.3 + glint.x * 0.01) * glint.r * 0.9;
+            ctx.globalAlpha =
+              0.3 *
+              (1 - k / streaks) *
+              (0.68 + 0.32 * Math.sin(t * 0.0031 + k * 2.1 + glint.x * 0.02));
+            ctx.fillRect(glint.x - w / 2 + sway, waterline + depth, w, Math.max(hair, dash));
+          }
+        }
+
+        // Interactive water rings
+        ctx.globalCompositeOperation = "source-over";
+        for (const rip of ripples) {
+          const p = (time - rip.born) / rip.duration;
+          const rx = p * 180 * dpr;
+          const ry = rx * 0.24;
+          ctx.strokeStyle = `rgba(255, 224, 178, ${(1 - p) * 0.35})`;
+          ctx.lineWidth = hair * 1.2;
+          ctx.beginPath();
+          ctx.ellipse(rip.x, rip.y, rx, ry, 0, 0, TAU);
+          ctx.stroke();
+        }
+
+        // Hover highlight with warm pre-glow
+        if (hover) {
+          const inset = hair * 1.5;
+          ctx.fillStyle = "rgba(255, 208, 143, 0.16)";
+          ctx.fillRect(hover.x, hover.y, hover.w, hover.h);
+          ctx.strokeStyle = "rgba(255, 240, 214, 0.92)";
+          ctx.lineWidth = hair;
+          ctx.strokeRect(
+            hover.x - inset,
+            hover.y - inset,
+            hover.w + inset * 2,
+            hover.h + inset * 2
+          );
+        }
+      }
+
+      function tick(now) {
+        frame = 0;
+        if (last && now - last < FRAME_MS) {
+          frame = requestAnimationFrame(tick);
+          return;
+        }
+        const dt = last ? Math.min(64, now - last) : 16;
+        last = now;
+        update(paused ? 0 : dt);
+        draw();
+        if (!paused && !document.hidden) {
+          frame = requestAnimationFrame(tick);
+        } else {
+          last = 0;
+        }
+      }
+
+      function locate(event) {
+        const box = canvas.getBoundingClientRect();
+        const scale = canvas.width / box.width;
+        const x = (event.clientX - box.left) * scale;
+        const y = (event.clientY - box.top) * scale;
+        const reach = event.pointerType === "mouse" ? 0 : 7 * dpr;
+        let best = null;
+        let bestDistance = Infinity;
+
+        for (let i = panes.length - 1; i >= 0; i--) {
+          const pane = panes[i];
+          const dx = Math.max(pane.x - pane.pad - x, 0, x - (pane.x + pane.w + pane.pad));
+          const dy = Math.max(pane.y - pane.pad - y, 0, y - (pane.y + pane.h + pane.pad));
+          if (dx === 0 && dy === 0) return { pane, x, y };
+          const distance = dx + dy;
+          if (distance <= reach && distance < bestDistance) {
+            best = pane;
+            bestDistance = distance;
+          }
+        }
+        return { pane: best, x, y };
+      }
+
+      canvas.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
+        const { pane, x, y } = locate(event);
+        if (pane) {
+          const to = intent(pane) ? 0 : 1;
+          flip(pane, to, true);
+          brush = event.pointerType === "mouse" ? to : null;
+        } else if (y > waterline) {
+          spawnRipple(x, y);
+        } else if (y < waterline * 0.45) {
+          spawnMeteor(x, y);
+        }
+      });
+
+      canvas.addEventListener("pointermove", (event) => {
+        const { pane } = locate(event);
+        const dragging = (event.buttons & 1) === 1;
+        if (brush !== null && pane && dragging && intent(pane) !== brush) {
+          flip(pane, brush, true);
+        }
+        const next = event.pointerType === "mouse" ? pane : null;
+        if (next !== hover) {
+          hover = next;
+          canvas.style.cursor = hover ? "pointer" : "";
+          requestRender();
+        }
+      });
+
+      window.addEventListener("pointerup", () => { brush = null; });
+      window.addEventListener("pointercancel", () => { brush = null; });
+      canvas.addEventListener("pointerleave", () => {
+        brush = null;
+        if (hover) {
+          hover = null;
+          canvas.style.cursor = "";
+          requestRender();
+        }
+      });
+
+      const observer = new ResizeObserver(() => {
+        if (rebuild) return;
+        rebuild = requestAnimationFrame(() => {
+          rebuild = 0;
+          build();
+          requestRender();
+        });
+      });
+      observer.observe(canvas);
+      observer.observe(slot);
+      observer.observe(fadeBy);
+
+      build();
+      requestRender();
+
+      return {
+        setPaused(value) {
+          paused = value;
+          last = 0;
+          requestRender();
+        },
+        resetLights() {
+          for (const pane of panes) {
+            if (!pane.user) continue;
+            pane.user = false;
+            pane.queued = -1;
+            pane.target = pane.kind === BAND && glyph(word[pane.tower] ?? " ")[pane.cell] ? 1 : 0;
+            if (paused) pane.level = pane.target;
+          }
+          playClickSound(false);
+          report();
+          requestRender();
+        },
+        spellCustomWord(customWord) {
+          const clean = customWord.toUpperCase().replace(/[^A-Z0-9.! ]/g, "").slice(0, 6);
+          if (!clean) return;
+          show(clean, 240, 90, false);
+          nextWordAt = time + 6500;
+          playClickSound(true);
+        },
+        celebrateWave() {
+          panes.forEach((pane) => {
+            if (pane.kind !== BAND && Math.random() < 0.25) {
+              pane.queued = 1;
+              pane.look = WARM;
+              pane.gain = 0.95;
+              pane.switchAt = time + (pane.x / canvas.width) * 750;
+            }
+          });
+          requestRender();
+        }
+      };
+    }
+
+    // ==========================================
+    // 5. BOOTSTRAP & UI WIRING
+    // ==========================================
+    const skylineEngine = createSkyline({
+      canvas: document.getElementById("skylineCanvas"),
+      slot: document.getElementById("skylineSlot"),
+      fadeBy: document.getElementById("messageLead"),
+      onLightsChange(count) {
+        const note = document.getElementById("messageNote");
+        if (count === 0) {
+          note.innerHTML = "";
+        } else {
+          note.innerHTML = `
+            <strong>${count} ${count === 1 ? "light" : "lights"} left on.</strong>
+            <button class="link" type="button" id="switchOffBtn">
+              Switch ${count === 1 ? "it" : "them"} off
+            </button>
+          `;
+          document.getElementById("switchOffBtn").addEventListener("click", () => {
+            skylineEngine.resetLights();
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
